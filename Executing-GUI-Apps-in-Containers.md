@@ -38,10 +38,12 @@ xhost + $(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}')
 
 install xMing https://sourceforge.net/projects/xming/
 
-<needs completed>
+(that's all i have for windows users right now)
 
 
-## DOCKER_DISPLAY ENV VAR
+
+
+### DOCKER_DISPLAY ENV VAR
 
 to allow GUI apps in containers to display properly they need to know the IP address of the host operating system.
 on my mac workstation i use this code in my .profile 
