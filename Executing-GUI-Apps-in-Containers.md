@@ -41,3 +41,20 @@ install xMing https://sourceforge.net/projects/xming/
 <needs completed>
 
 
+## DOCKER_DISPLAY ENV VAR
+
+to allow GUI apps in containers to display properly they need to know the IP address of the host operating system.
+on my mac workstation i use this code in my .profile 
+```
+export DOCKER_DISPLAY=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}'):0
+```
+
+on my linux virtual machine it's a little trickier.  
+
+Containers running in the virtual machine still need to know the ip address of the host. 
+
+This code is executed in terminal before running any GUI container apps
+```
+export DOCKER_DISPLAY=XXX.XXX.XXX.XXX:0
+```
+this will have to do till i find a way to reliably allow the VM to know the host IP address.
