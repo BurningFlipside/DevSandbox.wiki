@@ -46,7 +46,8 @@ install xMing https://sourceforge.net/projects/xming/
 ### DOCKER_DISPLAY ENV VAR
 
 to allow GUI apps in containers to display properly they need to know the IP address of the host operating system.
-on my mac workstation i use this code in my .profile 
+
+on my mac workstation i use this code in my .zsh_profile so that the correct value is set any time i open a terminal.
 ```
 export DOCKER_DISPLAY=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}'):0
 ```
